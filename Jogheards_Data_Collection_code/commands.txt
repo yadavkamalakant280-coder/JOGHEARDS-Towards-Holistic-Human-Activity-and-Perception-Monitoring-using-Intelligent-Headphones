@@ -1,0 +1,27 @@
+# JOGHEARDS two-channel frontal EEG + ESP32 recording commands
+
+## Install
+py -m pip install numpy brainflow
+py -c "import numpy; from brainflow.board_shim import BoardShim; print('OK')"
+
+## Bench test (no participant connected)
+# Use the correct Cyton dongle COM port.
+python3 eeg_record.py   --port /dev/ttyUSB0   --seconds 300   --label S01   --bipolar none     --off 3,4,5,6,7,8   --out Vehicle_Acoustic_Dataset/S01/GroundTruth/
+
+
+python3 sensor_tool.py record  --seconds 300  --mode raw  --subject S01  --site indoor  --direction unknown  --out Vehicle_Acoustic_Dataset/S01/GroundTruth/
+
+## Participant session (same label in both windows)
+# Window 1: EEG. CH1=Fp1 and CH2=Fp2; CH3-CH8 are disabled by default.
+py eeg_record.py --port COM5 --label S01_lab_walk_nomusic_pilot_01 --seconds 300 --reference-note "ENTER_ACTUAL_REFERENCE" --bias-note "ENTER_ACTUAL_BIAS"
+
+# Window 2: headphone microphones + IMUs.
+py sensor_tool.py record --label S01_lab_walk_nomusic_pilot_01 --mode both --subject S01 --site lab --ped-state walking --music off --notes "pilot 1"
+
+## After collection
+py sensor_tool.py process recordings\<ESP32_SESSION>
+py sensor_tool.py check recordings\<ESP32_SESSION>
+py align.py recordings\<ESP32_SESSION> recordings_eeg\<EEG_SESSION>
+
+# Keep a session for time-aligned analysis only if align.py reports RESULT : PASS.
+# eeg.csv must contain exactly eeg1_uV,eeg2_uV. D17 is in sync.csv, not in eeg.csv.
