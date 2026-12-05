@@ -46,28 +46,10 @@ This repository contains the firmware, the host recording tools, the full analys
 
 ---
 
-## Repository structure
+## Data Set Link
+https://drive.google.com/drive/folders/1ffug9fbLavOt8Nngg657dUmk8Qdf5rHn?usp=drive_link
 
-```
-JOGHEARDS/
-├── firmware/
-│   └── wifi_stream.ino          # ESP32 firmware (wifi-v6s): I2S audio, dual IMU, UDP, D17 sync
-├── host/
-│   ├── sensor_tool.py           # Receives ESP32 UDP stream, writes audio/IMU/status CSV
-│   └── eeg_record.py            # Records Cyton EEG (Fp1, Fp2, D17) via BrainFlow
-├── notebooks/
-│   └── joggerheards_steps1-6.ipynb   # Full pipeline in Google Colab (cells 1–43)
-├── pipeline/
-│   ├── step1_code.py            # Acquisition check
-│   ├── step2_code.py            # Common data layer + synchronisation + labels
-│   ├── step3_code.py            # Stage 1 modules (gait, acoustic, EEG)
-│   ├── step4_code.py            # Stage 2 quality-gated fusion
-│   ├── step5_evaluation.py      # Comparison table, CIs, findings
-│   └── step6_paper.py           # Figures, LaTeX and Word tables for the paper
-├── figures/                     # Flowchart and paper figures
-├── docs/                        # Paper sections (LaTeX) and notes
-└── README.md
-```
+
 
 > Adjust the paths above if your copy is organised differently.
 
