@@ -13,21 +13,7 @@ This repository contains the firmware, the host recording tools, the full analys
 
 ---
 
-## Contents
 
-- [Key features](#key-features)
-- [Repository structure](#repository-structure)
-- [Hardware](#hardware)
-- [Quick start](#quick-start)
-- [Dataset layout](#dataset-layout)
-- [Pipeline steps](#pipeline-steps)
-- [Outputs](#outputs)
-- [Results](#results)
-- [Known limitations](#known-limitations)
-- [Citation](#citation)
-- [License](#license)
-
----
 
 ## Key features
 
